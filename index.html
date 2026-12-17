@@ -1493,6 +1493,15 @@
   renderAll();
   initTimer();
   setInterval(checkDayChange, 15000);
+
+  // 注册离线缓存：手机上首次成功打开后，之后断网或网络不稳也能直接打开
+  // （file:// 本地双击打开时不支持离线缓存，会自动跳过）
+  const isLocalhost = location.hostname === 'localhost' || location.hostname === '127.0.0.1';
+  if ('serviceWorker' in navigator && (location.protocol === 'https:' || isLocalhost)) {
+    window.addEventListener('load', () => {
+      navigator.serviceWorker.register('./sw.js').catch(() => { /* 注册失败不影响正常使用 */ });
+    });
+  }
 })();
 </script>
 </body>
